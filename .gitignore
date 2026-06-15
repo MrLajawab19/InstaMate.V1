@@ -1,0 +1,67 @@
+# ── Environment & Secrets ─────────────────────────────────────────
+.env
+*.key
+*.pem
+
+# ── Python ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Database ──────────────────────────────────────────────────────
+database/app.db
+database/*.db-shm
+database/*.db-wal
+
+# ── Video Files (temporary) ───────────────────────────────────────
+videos/raw/
+videos/edited/
+videos/cache/
+# Keep thumbnails (permanent dashboard previews)
+!videos/thumbnails/
+!videos/thumbnails/.gitkeep
+
+# ── Logs ──────────────────────────────────────────────────────────
+logs/*.log
+logs/*.log.*
+
+# ── Assets (large files - manage separately) ──────────────────────
+assets/music/
+assets/extracted_sounds/
+# Keep fonts
+!assets/fonts/
+!assets/fonts/.gitkeep
+
+# ── Node / Frontend ───────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# ── OS Files ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ───────────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ── Alembic ───────────────────────────────────────────────────────
+# Keep migration files but not pyc
+alembic/__pycache__/

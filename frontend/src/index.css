@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    @apply bg-surface text-white font-sans;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar       { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { @apply bg-surface; }
+  ::-webkit-scrollbar-thumb  { @apply bg-surface-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand-600; }
+}
+
+@layer components {
+  /* ── Cards ──────────────────────────────────────────────────── */
+  .card {
+    @apply bg-surface-card border border-surface-border rounded-2xl p-5
+           transition-all duration-200;
+  }
+  .card-hover {
+    @apply card hover:border-brand-600/50 hover:shadow-lg hover:shadow-brand-900/20
+           cursor-pointer;
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-medium
+           text-sm transition-all duration-150 focus:outline-none
+           focus:ring-2 focus:ring-brand-500/50 disabled:opacity-50
+           disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-600 hover:bg-brand-500 text-white
+           shadow-lg shadow-brand-900/40;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-surface-hover text-slate-300
+           hover:text-white border border-surface-border;
+  }
+  .btn-danger {
+    @apply btn bg-red-600/20 hover:bg-red-600/30 text-red-400
+           border border-red-500/30;
+  }
+  .btn-success {
+    @apply btn bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400
+           border border-emerald-500/30;
+  }
+
+  /* ── Badges ──────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium;
+  }
+  .badge-green  { @apply badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/25; }
+  .badge-red    { @apply badge bg-red-500/15    text-red-400    border border-red-500/25; }
+  .badge-yellow { @apply badge bg-amber-500/15  text-amber-400  border border-amber-500/25; }
+  .badge-blue   { @apply badge bg-blue-500/15   text-blue-400   border border-blue-500/25; }
+  .badge-gray   { @apply badge bg-slate-500/15  text-slate-400  border border-slate-500/25; }
+  .badge-purple { @apply badge bg-purple-500/15 text-purple-400 border border-purple-500/25; }
+
+  /* ── Inputs ──────────────────────────────────────────────────── */
+  .input {
+    @apply w-full bg-surface border border-surface-border rounded-xl px-3 py-2
+           text-sm text-white placeholder-slate-500
+           focus:outline-none focus:ring-2 focus:ring-brand-500/50
+           focus:border-brand-500 transition-colors;
+  }
+  .label {
+    @apply block text-xs font-medium text-slate-400 mb-1.5 uppercase tracking-wide;
+  }
+
+  /* ── Sidebar nav ─────────────────────────────────────────────── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           text-slate-400 hover:text-white hover:bg-surface-hover
+           transition-all duration-150 cursor-pointer;
+  }
+  .nav-item-active {
+    @apply nav-item text-white bg-brand-600/20 border border-brand-500/30;
+  }
+
+  /* ── Stat cards ──────────────────────────────────────────────── */
+  .stat-card {
+    @apply card flex flex-col gap-1;
+  }
+  .stat-value {
+    @apply text-2xl font-bold text-white tabular-nums;
+  }
+  .stat-label {
+    @apply text-xs text-slate-500 uppercase tracking-wide font-medium;
+  }
+  .stat-change-pos { @apply text-xs text-emerald-400 font-medium; }
+  .stat-change-neg { @apply text-xs text-red-400 font-medium; }
+
+  /* ── Section headings ────────────────────────────────────────── */
+  .section-title {
+    @apply text-lg font-semibold text-white;
+  }
+  .section-subtitle {
+    @apply text-sm text-slate-500;
+  }
+
+  /* ── Skeleton loader ─────────────────────────────────────────── */
+  .skeleton {
+    @apply animate-pulse bg-surface-hover rounded-lg;
+  }
+
+  /* ── Gradient text ───────────────────────────────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent;
+  }
+}
+
+/* ── Custom scrollbar for sidebar ────────────────────────────────── */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a45 transparent;
+}
